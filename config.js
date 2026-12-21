@@ -55,14 +55,14 @@ window.BIRTHDAY_CONFIG = {
 
   // Gift 1: Heartfelt Letter
   letter: {
-    salutation: "My Dearest Kanha,",
+    salutation: "My Dearest Kanha, 🥹❤️",
     paragraphs: [
-      "I have been trying to find the right words to tell you how much you mean to me, and I keep coming back to the simplest truth: you make my ordinary days feel extraordinary.",
-      "From the way you laugh at your own jokes before you even finish telling them, to the quiet warmth you bring into every room, you are effortlessly wonderful.",
-      "I hope this year brings you gentle mornings, big adventures, and every little dream you've been carrying in your heart. Thank you for being exactly who you are.",
+      "I have been trying to find the right words to tell you how much you mean to me🥹, and I keep coming back to the simplest truth: you make my ordinary days feel extraordinary. ✨🫶🏻",
+      "From the way you laugh at your own jokes before you even finish telling them, to the quiet warmth you bring into every room, you are effortlessly wonderful. 🥺❤️",
+      "I hope this year brings you gentle mornings, big adventures, and every little dream you've been carrying in your heart. 🌷✨ Thank you for being exactly who you are. 🧿💗",
     ],
-    closing: "Forever yours,",
-    signature: "With all my love ♥",
+    closing: "Forever yours, ♾️",
+    signature: "With all my love ♥️🫂",
     photos: [
       { src: "assets/photos/letter-1.jpg", caption: "my favorite memory" },
       { src: "assets/photos/letter-2.jpg", caption: "always smiling" },
@@ -89,11 +89,12 @@ window.BIRTHDAY_CONFIG = {
       { src: "assets/photos/scrap-2.jpg", caption: "us ♡" },
       { src: "assets/photos/scrap-3.jpg", caption: "best moments" },
     ],
-    journalHeading: "Happy Birthday to the one who",
+    journalHeading: "Happy Birthday to my special person 🫶🏻🥹",
     journalParagraphs: [
-      "makes my world feel brighter just by being in it. I don't say it enough, but I'm endlessly grateful for your kindness, your laugh, and the way you care.",
-      "On your special day, I wish you everything you love, chased down with joy, peace, and memories we haven't even made yet.",
-      "Thank you for being my favorite person to celebrate—today and always. 🎀",
+      "makes my world feel brighter just by being in it ❤️🧿.",
+      "I don't say it enough, but I'm endlessly grateful for your kindness, your laugh, and the way you care🥹❤️.",
+      "On your special day, I wish you everything you love💗, chased down with joy, peace, and memories we haven't even made yet.",
+      "Thank you for being my favorite person to celebrate—today and always. 🫶🏻🥹🧿",
     ],
   },
 
