@@ -8,7 +8,7 @@
 window.BIRTHDAY_CONFIG = {
   // General
   pageTitle: "Happy Birthday!",
-  recipientName: "Alex",
+  recipientName: "Kanha",
   senderName: "Someone Who Adores You",
   birthdayDate: {
     monthName: "December",
@@ -55,7 +55,7 @@ window.BIRTHDAY_CONFIG = {
 
   // Gift 1: Heartfelt Letter
   letter: {
-    salutation: "My Dearest Alex,",
+    salutation: "My Dearest Kanha,",
     paragraphs: [
       "I have been trying to find the right words to tell you how much you mean to me, and I keep coming back to the simplest truth: you make my ordinary days feel extraordinary.",
       "From the way you laugh at your own jokes before you even finish telling them, to the quiet warmth you bring into every room, you are effortlessly wonderful.",
