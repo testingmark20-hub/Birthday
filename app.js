@@ -318,6 +318,21 @@
     if (!btn || !label) return;
 
     const volume = typeof cfg.music?.volume === "number" ? Math.min(1, Math.max(0, cfg.music.volume)) : 0.7;
+    const rawUrl = cfg.music?.audioUrl?.trim();
+    const domAudio = document.getElementById("bg-audio");
+    let useCustomAudio = Boolean(rawUrl);
+
+    if (useCustomAudio && domAudio) {
+      domAudio.src = encodeURI(rawUrl);
+      domAudio.volume = volume;
+      domAudio.load();
+      audioEl = domAudio;
+      domAudio.addEventListener("error", () => {
+        useCustomAudio = false;
+        audioEl = null;
+        if (musicPlaying) startMusicBox();
+      });
+    }
 
     function startMusic() {
       if (musicPlaying) return;
@@ -325,25 +340,15 @@
       btn.setAttribute("aria-pressed", "true");
       label.textContent = "Pause Music";
 
-      const rawUrl = cfg.music?.audioUrl?.trim();
-      if (rawUrl) {
-        const url = encodeURI(rawUrl);
-        if (!audioEl) {
-          audioEl = new Audio(url);
-          audioEl.loop = true;
-          audioEl.volume = volume;
-          audioEl.addEventListener("error", () => {
-            // Fallback to built-in music-box melody if custom file isn't found yet
-            audioEl = null;
-            if (musicPlaying) startMusicBox();
+      if (useCustomAudio && audioEl) {
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            musicPlaying = false;
+            btn.setAttribute("aria-pressed", "false");
+            label.textContent = "Play Music";
           });
         }
-        audioEl.play().catch(() => {
-          // If browser blocked autoplay, reset state so next click starts cleanly
-          musicPlaying = false;
-          btn.setAttribute("aria-pressed", "false");
-          label.textContent = "Play Music";
-        });
       } else {
         startMusicBox();
       }

@@ -102,7 +102,7 @@ window.BIRTHDAY_CONFIG = {
     // 1. Put your MP3/M4A/WAV file inside assets/music/ (for example: assets/music/song.mp3)
     // 2. Set audioUrl below to "assets/music/song.mp3"
     // Leave "" (or if the file isn't added yet) to play the built-in music-box melody.
-    audioUrl: "assets/music/Tum Prem Ho Tum Preet Ho.mp3",
+    audioUrl: "assets/music/birthday.mp3",
     volume: 0.7,
     autoplayOnFirstTap: true,
     label: "Music",
