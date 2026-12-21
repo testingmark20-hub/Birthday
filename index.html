@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Polka-dot, gingham & paper-texture scrapbook canvas -->
+  <div class="scrapbook-bg" aria-hidden="true">
+    <div class="gingham-corner gingham-top-left"></div>
+    <div class="gingham-corner gingham-bottom-right"></div>
+    <div class="gingham-corner gingham-top-right"></div>
+    <div class="gingham-corner gingham-bottom-left"></div>
+  </div>
+  <div class="paper-texture-overlay" aria-hidden="true"></div>
+
+  <!-- Confetti overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating top controls -->
+  <header class="top-controls">
+    <button id="music-toggle" class="pill-btn music-btn" type="button" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span id="music-label">Play Music</span>
+    </button>
+    <div class="page-dots" id="page-dots" aria-label="Progress"></div>
+  </header>
+
+  <main id="app" class="stage">
+    <!-- ==================== PAGE 1: COVER ==================== -->
+    <section class="page active" data-page="cover" aria-label="Birthday Cover">
+      <div class="cover-layout">
+        <!-- Left: Polaroid / Framed Photo -->
+        <div class="cover-photo-zone emerge-el" style="--delay: 0.1s">
+          <div class="doodle-ribbon top-left-ribbon drop-el" style="--delay: 0.05s" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <path d="M18 10C35 28 14 54 38 72C58 87 35 106 55 112" stroke="#3d6f9f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M52 12C68 35 44 62 72 80C92 92 78 108 95 114" stroke="#7fa5cc" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="polaroid-card tilt-left">
+            <div class="washi-tape tape-top"></div>
+            <img src="assets/stickers/blue-star.png" alt="" class="sticker-img cover-star cs-1" aria-hidden="true" />
+            <img src="assets/stickers/blue-star.png" alt="" class="sticker-img cover-star cs-2" aria-hidden="true" />
+            <span class="cover-sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="cover-sparkle sp-2" aria-hidden="true">★</span>
+            <span class="cover-sparkle sp-3" aria-hidden="true">✦</span>
+            <span class="sticker-badge" id="cover-badge">MY BOY</span>
+            <div class="photo-slot" data-photo-slot="cover-hero">
+              <img id="cover-hero-img" alt="Birthday person" />
+              <div class="photo-placeholder">
+                <span class="ph-icon">📷</span>
+                <span class="ph-text">Add hero.jpg in<br/>assets/photos/</span>
+              </div>
+            </div>
+            <p class="polaroid-caption" id="cover-caption">always my favorite view</p>
+          </div>
+
+          <div class="hbd-stickers emerge-el" style="--delay: 0.45s" aria-hidden="true">
+            <span class="cutout-chip chip-blue">H</span>
+            <span class="cutout-chip chip-cream">B</span>
+            <span class="cutout-chip chip-sky">D</span>
+          </div>
+        </div>
+
+        <!-- Right: Cutout HAPPY BIRTHDAY & Raccoon -->
+        <div class="cover-title-zone">
+          <div class="cutout-word-row" aria-label="Happy Birthday">
+            <span class="star-doodle star-gold drop-el" style="--delay: 0.08s">★</span>
+            <span class="letter-tile t1 drop-el" style="--delay: 0.12s">H</span>
+            <span class="letter-tile t2 drop-el" style="--delay: 0.17s">A</span>
+            <span class="letter-tile t3 drop-el" style="--delay: 0.22s">P</span>
+            <span class="letter-tile t4 drop-el" style="--delay: 0.27s">P</span>
+            <span class="letter-tile t5 drop-el" style="--delay: 0.32s">Y</span>
+            <span class="star-doodle star-gold drop-el" style="--delay: 0.36s">★</span>
+          </div>
+          <div class="cutout-word-row row-second">
+            <span class="letter-tile t6 drop-el" style="--delay: 0.38s">B</span>
+            <span class="letter-tile t7 drop-el" style="--delay: 0.43s">I</span>
+            <span class="letter-tile t8 drop-el" style="--delay: 0.48s">R</span>
+            <span class="letter-tile t9 drop-el" style="--delay: 0.53s">T</span>
+            <span class="letter-tile t10 drop-el" style="--delay: 0.58s">H</span>
+            <span class="letter-tile t11 drop-el" style="--delay: 0.63s">D</span>
+            <span class="letter-tile t12 drop-el" style="--delay: 0.68s">A</span>
+            <span class="letter-tile t13 drop-el" style="--delay: 0.73s">Y</span>
+          </div>
+
+          <p class="cover-subtext reveal-text" style="--delay: 0.78s">
+            For <strong id="cover-recipient">Alex</strong> 💙
+          </p>
+
+          <button class="sketch-btn primary-sketch-btn emerge-el" style="--delay: 0.88s" id="cover-next-btn" type="button">
+            <span id="cover-next-hint">Tap to begin →</span>
+          </button>
+        </div>
+
+        <img
+          src="assets/stickers/party-raccoon.png"
+          alt="Cute party raccoon"
+          class="sticker-img cover-raccoon emerge-el"
+          style="--delay: 0.5s"
+        />
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BLOW OUT CANDLES ==================== -->
+    <section class="page" data-page="candles" aria-label="Blow out the candles">
+      <div class="candles-layout">
+        <!-- Hanging ribbons from above -->
+        <div class="candles-ribbons drop-el" style="--delay: 0.05s" aria-hidden="true">
+          <svg class="ribbon-left" viewBox="0 0 120 120" fill="none">
+            <path d="M22 0C42 28 16 58 44 82C62 96 42 112 58 118" stroke="#3d6f9f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M56 0C72 32 46 64 76 86C94 98 82 112 96 118" stroke="#7fa5cc" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="ribbon-right" viewBox="0 0 120 120" fill="none">
+            <path d="M98 0C78 28 104 58 76 82C58 96 78 112 62 118" stroke="#3d6f9f" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M64 0C48 32 74 64 44 86C26 98 38 112 24 118" stroke="#7fa5cc" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="hand-title reveal-text" style="--delay: 0.12s" id="candles-title">Blow out the Candles !!!</h1>
+
+        <div class="cake-stage">
+          <!-- Party dogs on both sides pointing towards the cake -->
+          <img src="assets/stickers/party-dogs.png" alt="" class="sticker-img dogs-cheer dogs-left" aria-hidden="true" />
+          <img src="assets/stickers/party-dogs.png" alt="" class="sticker-img dogs-cheer dogs-right" aria-hidden="true" />
+
+          <button id="cake-button" class="cake-button emerge-el" style="--delay: 0.18s" type="button" aria-label="Click the cake to blow out the candles">
+            <div class="flames-layer" id="flames-layer" aria-hidden="true">
+              <span class="candle-flame f1"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f2"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f3"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f4"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f5"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f6"><i class="flame"></i><i class="smoke"></i></span>
+              <span class="candle-flame f7"><i class="flame"></i><i class="smoke"></i></span>
+            </div>
+            <img src="assets/stickers/cake.png" alt="Birthday cake with candles" class="sticker-img cake-img" />
+          </button>
+        </div>
+
+        <p class="hand-hint reveal-text" style="--delay: 0.45s" id="candles-hint">Click on the cake</p>
+
+        <button class="sketch-btn primary-sketch-btn hidden" id="candles-next-btn" type="button">
+          Open your surprise →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ACCEPT YOUR GIFTS? ==================== -->
+    <section class="page" data-page="accept" aria-label="Accept your gifts">
+      <div class="accept-layout">
+        <div class="disco-pair" aria-hidden="true">
+          <div class="disco-ball left-disco drop-el" style="--delay: 0.08s">
+            <svg viewBox="0 0 80 100" fill="none">
+              <line x1="40" y1="0" x2="40" y2="24" stroke="#3d6f9f" stroke-width="2" />
+              <circle cx="40" cy="58" r="30" fill="url(#discoBlue1)" stroke="#274f78" stroke-width="2"/>
+              <path d="M12 58H68M16 44H64M16 72H64M40 28V88M25 32C20 48 20 68 25 84M55 32C60 48 60 68 55 84" stroke="#eef6ff" stroke-width="1.3" opacity="0.85"/>
+              <path class="glint" d="M26 36L28 42L34 44L28 46L26 52L24 46L18 44L24 42Z" fill="#ffffff"/>
+              <defs>
+                <radialGradient id="discoBlue1" cx="0.35" cy="0.35" r="0.7">
+                  <stop offset="0%" stop-color="#e3f1ff"/>
+                  <stop offset="55%" stop-color="#6fa0d1"/>
+                  <stop offset="100%" stop-color="#2c5c8f"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="disco-ball right-disco drop-el" style="--delay: 0.16s">
+            <svg viewBox="0 0 80 100" fill="none">
+              <line x1="40" y1="0" x2="40" y2="24" stroke="#3d6f9f" stroke-width="2" />
+              <circle cx="40" cy="58" r="30" fill="url(#discoBlue2)" stroke="#274f78" stroke-width="2"/>
+              <path d="M12 58H68M16 44H64M16 72H64M40 28V88M25 32C20 48 20 68 25 84M55 32C60 48 60 68 55 84" stroke="#eef6ff" stroke-width="1.3" opacity="0.85"/>
+              <path class="glint" d="M52 38L54 43L59 45L54 47L52 52L50 47L45 45L50 43Z" fill="#ffffff"/>
+              <defs>
+                <radialGradient id="discoBlue2" cx="0.35" cy="0.35" r="0.7">
+                  <stop offset="0%" stop-color="#e3f1ff"/>
+                  <stop offset="55%" stop-color="#6fa0d1"/>
+                  <stop offset="100%" stop-color="#2c5c8f"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="hand-title reveal-text" style="--delay: 0.18s" id="accept-title">Accept your gifts?</h1>
+
+        <div class="kitten-center emerge-el" style="--delay: 0.28s">
+          <img src="assets/stickers/blue-balloon.png" alt="" class="sticker-img accept-deco ad-balloon" aria-hidden="true" />
+          <img src="assets/stickers/blue-camera.png" alt="" class="sticker-img accept-deco ad-camera" aria-hidden="true" />
+          <img src="assets/stickers/navy-bow.png" alt="" class="sticker-img accept-deco ad-bow" aria-hidden="true" />
+          <img src="assets/stickers/blue-star.png" alt="" class="sticker-img accept-deco ad-star-1" aria-hidden="true" />
+          <img src="assets/stickers/blue-star.png" alt="" class="sticker-img accept-deco ad-star-2" aria-hidden="true" />
+          <img src="assets/stickers/blue-heart.png" alt="" class="sticker-img accept-deco ad-heart-1" aria-hidden="true" />
+          <img src="assets/stickers/blue-heart.png" alt="" class="sticker-img accept-deco ad-heart-2" aria-hidden="true" />
+          <img src="assets/stickers/star-gifts.png" alt="" class="sticker-img accept-deco ad-gifts" aria-hidden="true" />
+          <img src="assets/stickers/blue-flower.png" alt="" class="sticker-img accept-deco ad-flower" aria-hidden="true" />
+          <img src="assets/stickers/kitten-accept.png" alt="Cute kitten holding a blue gift and cake" class="sticker-img kitten-gift-img floating-cat" />
+        </div>
+
+        <div class="choice-buttons emerge-el" style="--delay: 0.42s" id="accept-choices">
+          <button class="sketch-btn yes-btn" id="accept-yes-btn" type="button">YES</button>
+          <button class="sketch-btn no-btn" id="accept-no-btn" type="button">NO</button>
+        </div>
+
+        <div class="choice-buttons hidden" id="try-again-choices">
+          <button class="sketch-btn yes-btn" id="try-again-ok-btn" type="button">OKAY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CHOOSE YOUR GIFT ==================== -->
+    <section class="page" data-page="choose" aria-label="Choose your gift">
+      <div class="choose-layout">
+        <h1 class="hand-title reveal-text" style="--delay: 0.1s" id="choose-title">Yay! Choose your gift</h1>
+
+        <div class="gifts-grid">
+          <!-- Gift 1: Blue Envelope / Letter -->
+          <button class="gift-card drop-el" style="--delay: 0.2s" data-open-gift="letter" type="button">
+            <div class="gift-visual envelope-svg">
+              <svg viewBox="0 0 180 130" fill="none">
+                <rect x="10" y="18" width="160" height="100" rx="10" fill="#c7ddf2" stroke="#274f78" stroke-width="3"/>
+                <path d="M12 22L90 78L168 22" fill="#e5f0fb" stroke="#274f78" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M12 114L66 66M168 114L114 66" stroke="#274f78" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="90" cy="74" r="13" fill="#3d6f9f" stroke="#f4efe6" stroke-width="2"/>
+                <path d="M90 79C90 79 83 74.5 83 70.5C83 68.5 84.7 67 86.5 67C88 67 89.2 68 90 69.2C90.8 68 92 67 93.5 67C95.3 67 97 68.5 97 70.5C97 74.5 90 79 90 79Z" fill="#f4efe6"/>
+              </svg>
+            </div>
+            <span class="gift-label" id="gift-label-1">Gift 1</span>
+          </button>
+
+          <!-- Gift 2: Blue & White Tulip Bouquet -->
+          <button class="gift-card drop-el" style="--delay: 0.34s" data-open-gift="flowers" type="button">
+            <div class="gift-visual">
+              <img src="assets/stickers/tulip-bouquet.png" alt="Bouquet of white and blue flowers" class="sticker-img" style="width:100%;height:100%;object-fit:contain;" />
+            </div>
+            <span class="gift-label" id="gift-label-2">Gift 2</span>
+          </button>
+
+          <!-- Gift 3: Stack of Blue Gift Boxes -->
+          <button class="gift-card drop-el" style="--delay: 0.48s" data-open-gift="scrapbook" type="button">
+            <div class="gift-visual">
+              <img src="assets/stickers/gift-boxes.png" alt="Stack of gift boxes" class="sticker-img" style="width:100%;height:100%;object-fit:contain;" />
+            </div>
+            <span class="gift-label" id="gift-label-3">Gift 3</span>
+          </button>
+        </div>
+
+        <button class="back-link-btn emerge-el" style="--delay: 0.58s" data-go="candles" type="button">← Back to cake</button>
+      </div>
+    </section>
+
+    <!-- ==================== GIFT 1: LETTER ==================== -->
+    <section class="page" data-page="letter" aria-label="Birthday Letter">
+      <div class="gift-subpage-header">
+        <button class="sketch-btn back-btn" data-go="choose" type="button">← Back to gifts</button>
+      </div>
+
+      <div class="letter-layout">
+        <!-- Left: Notebook Paper -->
+        <article class="notebook-paper emerge-el" style="--delay: 0.1s">
+          <div class="paper-holes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="letter-content">
+            <h2 class="letter-salutation reveal-line" style="--line-index: 0" id="letter-salutation">My Dearest Alex,</h2>
+            <div id="letter-body" class="letter-body"></div>
+            <p class="letter-closing reveal-line" style="--line-index: 4" id="letter-closing">Forever yours,</p>
+            <p class="letter-signature reveal-line" style="--line-index: 5" id="letter-signature">With all my love 💙</p>
+          </div>
+        </article>
+
+        <!-- Right: Tilted Polaroids + Disco Ball + Puppy Sticker -->
+        <div class="letter-photos-col">
+          <div class="mini-disco drop-el" style="--delay: 0.15s" aria-hidden="true">
+            <svg viewBox="0 0 80 100" fill="none">
+              <line x1="40" y1="0" x2="40" y2="24" stroke="#3d6f9f" stroke-width="2" />
+              <circle cx="40" cy="58" r="26" fill="url(#discoBlue3)" stroke="#274f78" stroke-width="2"/>
+              <path d="M16 58H64M20 46H60M20 70H60M40 32V84" stroke="#eef6ff" stroke-width="1.2" opacity="0.85"/>
+              <defs>
+                <radialGradient id="discoBlue3" cx="0.35" cy="0.35" r="0.7">
+                  <stop offset="0%" stop-color="#e3f1ff"/>
+                  <stop offset="55%" stop-color="#6fa0d1"/>
+                  <stop offset="100%" stop-color="#2c5c8f"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="mini-polaroid tilt-right emerge-el" style="--delay: 0.22s">
+            <div class="washi-tape tape-top"></div>
+            <img src="assets/stickers/gingham-bow.png" alt="" class="sticker-img mini-bow" aria-hidden="true" />
+            <div class="photo-slot" data-photo-slot="letter-1">
+              <img id="letter-photo-1" alt="Memory 1" />
+              <div class="photo-placeholder">
+                <span class="ph-icon">📷</span>
+                <span class="ph-text">letter-1.jpg</span>
+              </div>
+            </div>
+            <p class="polaroid-caption" id="letter-cap-1">my favorite memory</p>
+          </div>
+
+          <div class="mini-polaroid tilt-left-sm emerge-el" style="--delay: 0.36s">
+            <div class="washi-tape tape-top"></div>
+            <div class="photo-slot" data-photo-slot="letter-2">
+              <img id="letter-photo-2" alt="Memory 2" />
+              <div class="photo-placeholder">
+                <span class="ph-icon">✨</span>
+                <span class="ph-text">letter-2.jpg</span>
+              </div>
+            </div>
+            <p class="polaroid-caption" id="letter-cap-2">always smiling</p>
+          </div>
+
+          <img src="assets/stickers/party-puppy.png" alt="" class="sticker-img letter-puppy emerge-el" style="--delay: 0.48s" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GIFT 2: FLOWERS ==================== -->
+    <section class="page" data-page="flowers" aria-label="Flowers for you">
+      <div class="gift-subpage-header">
+        <button class="sketch-btn back-btn" data-go="choose" type="button">← Back to gifts</button>
+      </div>
+
+      <div class="flowers-layout">
+        <!-- Left: 35mm Filmstrip + Vintage Camera -->
+        <div class="filmstrip-wrap tilt-left drop-el" style="--delay: 0.14s">
+          <img src="assets/stickers/blue-camera.png" alt="" class="sticker-img flowers-camera" aria-hidden="true" />
+          <div class="filmstrip" id="filmstrip-list">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Right: Kitten with Blue Flowers -->
+        <div class="flowers-hero">
+          <h1 class="hand-title reveal-text" style="--delay: 0.18s" id="flowers-title">Some flowers for you!!</h1>
+          <p class="flowers-subtitle reveal-text" style="--delay: 0.34s" id="flowers-subtitle">Picked with love, just for you 💐</p>
+          <div class="kitten-flowers-wrap emerge-el" style="--delay: 0.38s">
+            <img src="assets/stickers/kitten-flowers.png" alt="Cute kitten holding blue flowers" class="sticker-img kitten-flowers-img" />
+            <img src="assets/stickers/blue-flower.png" alt="" class="sticker-img flowers-accent" aria-hidden="true" />
+            <span class="floating-heart" aria-hidden="true">💙</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GIFT 3: SCRAPBOOK JOURNAL ==================== -->
+    <section class="page" data-page="scrapbook" aria-label="Birthday Scrapbook Journal">
+      <div class="gift-subpage-header">
+        <button class="sketch-btn back-btn" data-go="choose" type="button">← Back to gifts</button>
+      </div>
+
+      <div class="journal-book emerge-el" style="--delay: 0.1s">
+        <!-- Binder rings -->
+        <div class="binder-rings" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Left Journal Page -->
+        <div class="journal-page left-page">
+          <div class="journal-top-row">
+            <div class="mini-calendar drop-el" style="--delay: 0.22s" id="mini-calendar">
+              <div class="cal-header" id="cal-month">December 2026</div>
+              <div class="cal-day" id="cal-day">21</div>
+              <div class="cal-tag">🎂 Special Day</div>
+            </div>
+
+            <div class="stamp-badge drop-el" style="--delay: 0.3s" id="scrap-stamp">Birthday Boy</div>
+          </div>
+
+          <div class="scrap-collage" id="scrap-collage">
+            <!-- Populated by app.js -->
+          </div>
+
+          <p class="scrap-quote reveal-line" style="--line-index: 3" id="scrap-quote">
+            “You have a way of making ordinary moments feel special”
+          </p>
+        </div>
+
+        <!-- Right Journal Page -->
+        <div class="journal-page right-page">
+          <h2 class="journal-heading reveal-line" style="--line-index: 0" id="journal-heading">Happy Birthday to the one who</h2>
+          <div id="journal-body" class="journal-body"></div>
+
+          <div class="journal-footer">
+            <img src="assets/stickers/party-raccoon.png" alt="Cute party raccoon" class="sticker-img journal-raccoon emerge-el" style="--delay: 0.55s" />
+            <img src="assets/stickers/blue-heart.png" alt="" class="sticker-img journal-heart emerge-el" style="--delay: 0.6s" aria-hidden="true" />
+            <span class="journal-sign reveal-line" style="--line-index: 5" id="journal-sign">— With love 💙</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
